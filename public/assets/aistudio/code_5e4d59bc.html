@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan History — OpportunityShield AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#2563EB',
+        'deep-navy': '#101D32',
+        'emerald-safe': '#10B981',
+        'amber-warning': '#F59E0B',
+        'red-risk': '#EF4444',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-container': '#EEF0FF',
+        'on-primary-container': '#002A78',
+        'surface': '#F8FAFC',
+        'surface-lowest': '#FFFFFF',
+        'surface-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'on-surface': '#101D32',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'safe': '#10B981',
+        'on-safe': '#002113',
+        'safe-container': '#ECFDF5',
+        'on-safe-container': '#005236',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#855300',
+        'danger': '#EF4444',
+        'on-danger': '#1C1C1C',
+        'danger-container': '#FEF2F2',
+        'on-danger-container': '#B91A24',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-surface-lowest border-r border-outline-variant min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-md bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">OpportunityShield AI</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-low hover:text-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="../scam-checker/ScamChecker.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-low hover:text-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <i data-lucide="scan-search" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Scam Checker</span>
+          </a>
+          <a href="ScanHistory.html" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded bg-primary-container text-on-primary-container font-body text-label-lg">
+            <i data-lucide="history" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Scan History</span>
+          </a>
+          <a href="../report-scam/ReportScam.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-low hover:text-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <i data-lucide="flag" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Report a Scam</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center font-body text-label-lg shrink-0">ML</span>
+          <div class="min-w-0">
+            <p class="font-body text-label-lg text-on-surface truncate">Maya Lin</p>
+            <p class="font-body text-label-sm text-on-surface-variant truncate">Demo Account</p>
+          </div>
+        </div>
+        <a href="../login/LoginPage.html" class="inline-flex items-center gap-gutter-sm font-body text-label-lg text-on-surface-variant hover:text-on-surface">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden fixed inset-0 z-40 lg:hidden">
+      <div id="drawer-backdrop" class="fixed inset-0 bg-on-surface/40"></div>
+      <aside class="relative z-50 w-64 max-w-full bg-surface-lowest min-h-[1024px] p-gutter-lg flex flex-col justify-between border-r border-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex items-center justify-between">
+            <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-md bg-primary text-on-primary inline-flex items-center justify-center">
+                <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+              <span class="font-body text-title-md text-on-surface">OpportunityShield AI</span>
+            </a>
+            <button type="button" id="close-drawer-btn" aria-label="Close navigation menu" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-low">
+              <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+          </div>
+          <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-xs">
+            <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-low font-body text-label-lg">
+              <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Dashboard</span>
+            </a>
+            <a href="../scam-checker/ScamChecker.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-low font-body text-label-lg">
+              <i data-lucide="scan-search" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Scam Checker</span>
+            </a>
+            <a href="ScanHistory.html" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded bg-primary-container text-on-primary-container font-body text-label-lg">
+              <i data-lucide="history" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Scan History</span>
+            </a>
+            <a href="../report-scam/ReportScam.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-low font-body text-label-lg">
+              <i data-lucide="flag" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Report a Scam</span>
+            </a>
+          </nav>
+        </div>
+        <a href="../login/LoginPage.html" class="inline-flex items-center gap-gutter-sm font-body text-label-lg text-on-surface-variant hover:text-on-surface pt-gutter-md border-t border-outline-variant">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Sign Out</span>
+        </a>
+      </aside>
+    </div>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-surface-lowest border-b border-outline-variant px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button type="button" id="open-drawer-btn" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface-variant hover:bg-surface-low shrink-0">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface whitespace-nowrap">Scan History</span>
+          <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-body text-label-sm whitespace-nowrap shrink-0">Demo Data</span>
+        </div>
+
+        <a href="../scam-checker/ScamChecker.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change whitespace-nowrap shrink-0">
+          <i data-lucide="scan-search" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg hidden sm:inline">Check an Opportunity</span>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg sm:hidden">New Scan</span>
+        </a>
+      </header>
+
+      <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Previous Opportunity Scans</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Search and filter your past demo checks by category or risk level.
+          </p>
+        </header>
+
+        <!-- Search and Filter Controls -->
+        <section aria-label="Search and filter scans" class="bg-surface-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+          <div class="md:col-span-6 relative flex items-center">
+            <span aria-hidden="true" class="absolute left-3.5 text-on-surface-variant pointer-events-none">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input id="history-search" type="search" aria-label="Search scan history" placeholder="Search by job title, company, or summary..." class="w-full rounded border border-outline bg-surface-lowest pl-10 pr-3.5 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+
+          <div class="md:col-span-3">
+            <select id="filter-category" aria-label="Filter by category" class="w-full rounded border border-outline bg-surface-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option value="all">All Categories</option>
+              <option value="Job Offer">Job Offer</option>
+              <option value="Investment Offer">Investment Offer</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-3">
+            <select id="filter-risk" aria-label="Filter by risk level" class="w-full rounded border border-outline bg-surface-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option value="all">All Risk Levels</option>
+              <option value="Safe">Safe</option>
+              <option value="Suspicious">Suspicious</option>
+              <option value="High Risk">High Risk</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Scan History Table -->
+        <div id="history-table-card" data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface-lowest border border-outline-variant rounded-lg overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-3.5 text-on-surface-variant font-body text-label-sm">Date</th>
+                  <th scope="col" class="px-gutter-lg py-3.5 text-on-surface-variant font-body text-label-sm">Category</th>
+                  <th scope="col" class="px-gutter-lg py-3.5 text-on-surface-variant font-body text-label-sm">Risk Level</th>
+                  <th scope="col" class="px-gutter-lg py-3.5 text-on-surface-variant font-body text-label-sm">Result</th>
+                  <th scope="col" class="px-gutter-lg py-3.5 text-right text-on-surface-variant font-body text-label-sm">Action</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody" class="divide-y divide-outline-variant">
+                <tr class="history-row hover:bg-surface transition-colors duration-state-change" data-category="Job Offer" data-risk="High Risk">
+                  <td class="px-gutter-lg py-4 whitespace-nowrap font-mono text-mono-md text-on-surface-variant tabular-nums">Dec 4, 2026</td>
+                  <td class="px-gutter-lg py-4 whitespace-nowrap font-body text-body-md text-on-surface">Job Offer</td>
+                  <td class="px-gutter-lg py-4 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container font-body text-label-sm">
+                      <i data-lucide="shield-alert" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span>High Risk</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-on-surface">Remote Data Entry Clerk — upfront equipment fee (Demo)</td>
+                  <td class="px-gutter-lg py-4 text-right whitespace-nowrap">
+                    <a href="../scan-result/ScanResult.html" class="font-body text-label-lg text-primary hover:text-primary-hover">View Details</a>
+                  </td>
+                </tr>
+
+                <tr class="history-row hover:bg-surface transition-colors duration-state-change" data-category="Investment Offer" data-risk="Suspicious">
+                  <td class="px-gutter-lg py-4 whitespace-nowrap font-mono text-mono-md text-on-surface-variant tabular-nums">Dec 2, 2026</td>
+                  <td class="px-gutter-lg py-4 whitespace-nowrap font-body text-body-md text-on-surface">Investment Offer</td>
+                  <td class="px-gutter-lg py-4 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm">
+                      <i data-lucide="alert-triangle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span>Suspicious</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-on-surface">Campus Crypto Yield Group — guaranteed weekly returns (Demo)</td>
+                  <td class="px-gutter-lg py-4 text-right whitespace-nowrap">
+                    <a href="../scan-result/ScanResult.html" class="font-body text-label-lg text-primary hover:text-primary-hover">View Details</a>
+                  </td>
+                </tr>
+
+                <tr class="history-row hover:bg-surface transition-colors duration-state-change" data-category="Job Offer" data-risk="Safe">
+                  <td class="px-gutter-lg py-4 whitespace-nowrap font-mono text-mono-md text-on-surface-variant tabular-nums">Nov 29, 2026</td>
+                  <td class="px-gutter-lg py-4 whitespace-nowrap font-body text-body-md text-on-surface">Job Offer</td>
+                  <td class="px-gutter-lg py-4 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-safe-container text-on-safe-container font-body text-label-sm">
+                      <i data-lucide="shield-check" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span>Safe</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-on-surface">Northstar Analytics Summer Intern — verified domain (Demo)</td>
+                  <td class="px-gutter-lg py-4 text-right whitespace-nowrap">
+                    <a href="../scan-result/ScanResult.html" class="font-body text-label-lg text-primary hover:text-primary-hover">View Details</a>
+                  </td>
+                </tr>
+
+                <tr class="history-row hover:bg-surface transition-colors duration-state-change" data-category="Investment Offer" data-risk="High Risk">
+                  <td class="px-gutter-lg py-4 whitespace-nowrap font-mono text-mono-md text-on-surface-variant tabular-nums">Nov 25, 2026</td>
+                  <td class="px-gutter-lg py-4 whitespace-nowrap font-body text-body-md text-on-surface">Investment Offer</td>
+                  <td class="px-gutter-lg py-4 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container font-body text-label-sm">
+                      <i data-lucide="shield-alert" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span>High Risk</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-on-surface">VIP Forex Signals — withdrawal fee demanded (Demo)</td>
+                  <td class="px-gutter-lg py-4 text-right whitespace-nowrap">
+                    <a href="../scan-result/ScanResult.html" class="font-body text-label-lg text-primary hover:text-primary-hover">View Details</a>
+                  </td>
+                </tr>
+
+                <tr class="history-row hover:bg-surface transition-colors duration-state-change" data-category="Job Offer" data-risk="Suspicious">
+                  <td class="px-gutter-lg py-4 whitespace-nowrap font-mono text-mono-md text-on-surface-variant tabular-nums">Nov 19, 2026</td>
+                  <td class="px-gutter-lg py-4 whitespace-nowrap font-body text-body-md text-on-surface">Job Offer</td>
+                  <td class="px-gutter-lg py-4 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm">
+                      <i data-lucide="alert-triangle" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                      <span>Suspicious</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-lg py-4 font-body text-body-md text-on-surface">Part-Time Package Inspector — unverified sender (Demo)</td>
+                  <td class="px-gutter-lg py-4 text-right whitespace-nowrap">
+                    <a href="../scan-result/ScanResult.html" class="font-body text-label-lg text-primary hover:text-primary-hover">View Details</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Helpful Empty State when filters return 0 rows -->
+        <div id="history-empty-state" class="hidden bg-surface-lowest border border-outline-variant rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <span class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center">
+            <i data-lucide="search-x" class="w-6 h-6" aria-hidden="true"></i>
+          </span>
+          <div class="max-w-md flex flex-col gap-gutter-xs">
+            <h2 class="font-body text-title-md text-on-surface">No matching scans found</h2>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Try clearing your search or selecting a different category or risk filter.
+            </p>
+          </div>
+          <button type="button" id="clear-filters-btn" class="px-5 py-2.5 rounded border border-outline bg-surface-lowest text-on-surface hover:bg-surface-low font-body text-label-lg">
+            Clear Filters
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById('open-drawer-btn');
+    const closeBtn = document.getElementById('close-drawer-btn');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const drawer = document.getElementById('mobile-drawer');
+    [openBtn, closeBtn, backdrop].forEach((el) => {
+      if (el && drawer) el.addEventListener('click', () => drawer.classList.toggle('hidden'));
+    });
+
+    const searchInput = document.getElementById('history-search');
+    const catSelect = document.getElementById('filter-category');
+    const riskSelect = document.getElementById('filter-risk');
+    const rows = document.querySelectorAll('.history-row');
+    const tableCard = document.getElementById('history-table-card');
+    const emptyState = document.getElementById('history-empty-state');
+    const clearBtn = document.getElementById('clear-filters-btn');
+
+    function applyFilters() {
+      const q = (searchInput.value || '').toLowerCase().trim();
+      const cat = catSelect.value;
+      const risk = riskSelect.value;
+      let visibleCount = 0;
+
+      rows.forEach((row) => {
+        const text = row.textContent.toLowerCase();
+        const matchSearch = !q || text.includes(q);
+        const matchCat = cat === 'all' || row.dataset.category === cat;
+        const matchRisk = risk === 'all' || row.dataset.risk === risk;
+        const show = matchSearch && matchCat && matchRisk;
+        row.classList.toggle('hidden', !show);
+        if (show) visibleCount++;
+      });
+
+      tableCard.classList.toggle('hidden', visibleCount === 0);
+      emptyState.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    [searchInput, catSelect, riskSelect].forEach((el) => {
+      if (el) el.addEventListener('input', applyFilters);
+      if (el) el.addEventListener('change', applyFilters);
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        catSelect.value = 'all';
+        riskSelect.value = 'all';
+        applyFilters();
+      });
+    }
+  </script>
+
+
+</body></html>

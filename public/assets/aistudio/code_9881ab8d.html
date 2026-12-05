@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report a Scam — OpportunityShield AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#2563EB',
+        'deep-navy': '#101D32',
+        'emerald-safe': '#10B981',
+        'amber-warning': '#F59E0B',
+        'red-risk': '#EF4444',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-container': '#EEF0FF',
+        'on-primary-container': '#002A78',
+        'surface': '#F8FAFC',
+        'surface-lowest': '#FFFFFF',
+        'surface-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'on-surface': '#101D32',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'safe': '#10B981',
+        'on-safe': '#002113',
+        'safe-container': '#ECFDF5',
+        'on-safe-container': '#005236',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#855300',
+        'danger': '#EF4444',
+        'on-danger': '#1C1C1C',
+        'danger-container': '#FEF2F2',
+        'on-danger-container': '#B91A24',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['28px', { lineHeight: '34px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-surface-lowest border-r border-outline-variant min-h-[1024px] justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-md bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">OpportunityShield AI</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-low hover:text-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="../scam-checker/ScamChecker.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-low hover:text-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <i data-lucide="scan-search" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Scam Checker</span>
+          </a>
+          <a href="../scan-history/ScanHistory.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-low hover:text-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <i data-lucide="history" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Scan History</span>
+          </a>
+          <a href="ReportScam.html" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded bg-primary-container text-on-primary-container font-body text-label-lg">
+            <i data-lucide="flag" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Report a Scam</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center font-body text-label-lg shrink-0">ML</span>
+          <div class="min-w-0">
+            <p class="font-body text-label-lg text-on-surface truncate">Maya Lin</p>
+            <p class="font-body text-label-sm text-on-surface-variant truncate">Demo Account</p>
+          </div>
+        </div>
+        <a href="../login/LoginPage.html" class="inline-flex items-center gap-gutter-sm font-body text-label-lg text-on-surface-variant hover:text-on-surface">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden fixed inset-0 z-40 lg:hidden">
+      <div id="drawer-backdrop" class="fixed inset-0 bg-on-surface/40"></div>
+      <aside class="relative z-50 w-64 max-w-full bg-surface-lowest min-h-[1024px] p-gutter-lg flex flex-col justify-between border-r border-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex items-center justify-between">
+            <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-md bg-primary text-on-primary inline-flex items-center justify-center">
+                <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+              </span>
+              <span class="font-body text-title-md text-on-surface">OpportunityShield AI</span>
+            </a>
+            <button type="button" id="close-drawer-btn" aria-label="Close navigation menu" class="p-1.5 rounded text-on-surface-variant hover:bg-surface-low">
+              <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+            </button>
+          </div>
+          <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-xs">
+            <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-low font-body text-label-lg">
+              <i data-lucide="layout-dashboard" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Dashboard</span>
+            </a>
+            <a href="../scam-checker/ScamChecker.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-low font-body text-label-lg">
+              <i data-lucide="scan-search" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Scam Checker</span>
+            </a>
+            <a href="../scan-history/ScanHistory.html" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded text-on-surface-variant hover:bg-surface-low font-body text-label-lg">
+              <i data-lucide="history" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Scan History</span>
+            </a>
+            <a href="ReportScam.html" aria-current="page" class="flex items-center gap-gutter-md px-3.5 py-2.5 rounded bg-primary-container text-on-primary-container font-body text-label-lg">
+              <i data-lucide="flag" class="w-4 h-4" aria-hidden="true"></i>
+              <span>Report a Scam</span>
+            </a>
+          </nav>
+        </div>
+        <a href="../login/LoginPage.html" class="inline-flex items-center gap-gutter-sm font-body text-label-lg text-on-surface-variant hover:text-on-surface pt-gutter-md border-t border-outline-variant">
+          <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Sign Out</span>
+        </a>
+      </aside>
+    </div>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-20 bg-surface-lowest border-b border-outline-variant px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button type="button" id="open-drawer-btn" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface-variant hover:bg-surface-low shrink-0">
+            <i data-lucide="menu" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+          <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface whitespace-nowrap">Report a Scam</span>
+        </div>
+
+        <a href="../scam-checker/ScamChecker.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change whitespace-nowrap shrink-0">
+          <i data-lucide="scan-search" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg hidden sm:inline">Check an Opportunity</span>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg sm:hidden">New Scan</span>
+        </a>
+      </header>
+
+      <main class="flex-1 max-w-3xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Report a Suspicious Offer or Website</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+            Help protect other students and job seekers by sharing details about a fake job listing, phishing domain, or fraudulent investment scheme.
+          </p>
+        </header>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-lowest border border-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+          <form id="report-form" class="flex flex-col gap-gutter-lg">
+            <!-- Website or Company Name Field -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Website URL or Company Name</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-3.5 text-on-surface-variant pointer-events-none">
+                  <i data-lucide="building-2" class="w-4 h-4"></i>
+                </span>
+                <input type="text" required placeholder="e.g. apex-careers-portal.example or Apex Global" class="w-full rounded border border-outline bg-surface-lowest pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </div>
+              <span class="font-body text-label-sm text-on-surface-variant">Include the exact domain or organization name used by the sender.</span>
+            </label>
+
+            <!-- Report Description Field -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="report-description" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface">Report Description</label>
+              <textarea id="report-description" rows="6" required placeholder="Describe what happened: how they contacted you, what they asked for (money, gift cards, bank details), and any red flags you noticed..." class="w-full rounded border border-outline bg-surface-lowest px-3.5 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+              <span class="font-body text-label-sm text-on-surface-variant">Please omit your own personal banking or government ID numbers.</span>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+                <i data-lucide="send" class="w-4 h-4" aria-hidden="true"></i>
+                <span data-design-text-token="label-lg" class="font-body text-label-lg">Submit Report</span>
+              </button>
+              <span class="font-body text-label-sm text-on-surface-variant">Demo preview — submissions are not sent to a live server</span>
+            </div>
+          </form>
+
+          <!-- Confirmation State -->
+          <div id="report-success" class="hidden p-gutter-md rounded-md bg-safe-container text-on-safe-container border border-outline-variant flex items-start gap-gutter-md">
+            <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true"></i>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-title-md">Report recorded (Demo Preview)</span>
+              <span class="font-body text-body-md">Thank you for helping keep students and job seekers safe. In a live deployment, this report would be queued for community verification.</span>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById('open-drawer-btn');
+    const closeBtn = document.getElementById('close-drawer-btn');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const drawer = document.getElementById('mobile-drawer');
+    [openBtn, closeBtn, backdrop].forEach((el) => {
+      if (el && drawer) el.addEventListener('click', () => drawer.classList.toggle('hidden'));
+    });
+
+    const reportForm = document.getElementById('report-form');
+    const reportSuccess = document.getElementById('report-success');
+    if (reportForm && reportSuccess) {
+      reportForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        reportSuccess.classList.remove('hidden');
+        reportForm.reset();
+      });
+    }
+  </script>
+
+
+</body></html>

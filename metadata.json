@@ -1,0 +1,6 @@
+{
+  "name": "THINKTWICE",
+  "description": "An AI-powered platform that helps students, job seekers, and everyday investors identify suspicious job offers and investment opportunities.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
